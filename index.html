@@ -9,33 +9,39 @@
   <body>
     <div class="wrapper">
       <div class="calc-container">
-        <div id="title">Calculator</div>
+        <div class="title-cont">
+          <div id="title">Calculator</div>
+        </div>
 
         <div class="input-container">
-          <input class="input-box" type="text" />
+          <div class="input-box">
+            <div class="num1"></div>
+            <div class="op"></div>
+            <div class="num2"></div>
+          </div>
         </div>
 
         <div class="buttons-container">
-          <button class="calc-btn">C</button>
-          <button class="calc-btn">()</button>
-          <button class="calc-btn">%</button>
-          <button class="calc-btn">/</button>
-          <button class="calc-btn">1</button>
-          <button class="calc-btn">2</button>
-          <button class="calc-btn">3</button>
-          <button class="calc-btn">x</button>
-          <button class="calc-btn">4</button>
-          <button class="calc-btn">5</button>
-          <button class="calc-btn">6</button>
-          <button class="calc-btn">+</button>
-          <button class="calc-btn">7</button>
-          <button class="calc-btn">8</button>
-          <button class="calc-btn">9</button>
-          <button class="calc-btn">-</button>
-          <button class="calc-btn">.</button>
-          <button class="calc-btn">0</button>
-          <button class="calc-btn">000</button>
-          <button class="calc-btn">1</button>
+          <button class="calc-btn clear" id="C" value="C">C</button>
+          <button class="calc-btn operator" value="/">/</button>
+          <button class="calc-btn operator" value="*">x</button>
+          <button class="calc-btn" value="⌫">⌫</button>
+          <button class="calc-btn number" value="1">1</button>
+          <button class="calc-btn number" value="2">2</button>
+          <button class="calc-btn number" value="3">3</button>
+          <button class="calc-btn operator" value="%">%</button>
+          <button class="calc-btn number" value="4">4</button>
+          <button class="calc-btn number" value="5">5</button>
+          <button class="calc-btn number" value="6">6</button>
+          <button class="calc-btn operator" value="+">+</button>
+          <button class="calc-btn number" value="7">7</button>
+          <button class="calc-btn number" value="8">8</button>
+          <button class="calc-btn number" value="9">9</button>
+          <button class="calc-btn operator" value="-">-</button>
+          <button class="calc-btn number" value=".">.</button>
+          <button class="calc-btn number" value="0">0</button>
+          <button class="calc-btn number" value="000">000</button>
+          <button class="calc-btn" id="equal" value="=">=</button>
         </div>
       </div>
     </div>
