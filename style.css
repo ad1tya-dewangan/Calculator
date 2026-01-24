@@ -1,5 +1,5 @@
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "JetBrains Mono", sans-serif;
 }
 
 .wrapper {
@@ -10,13 +10,13 @@ body {
 
 .calc-container {
   box-sizing: border-box;
-  background-color: #23252b;
+  background-color: black;
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: solid 1px;
   width: 272px;
-  border-radius: 10px;
+  border-radius: 15px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
 }
 
 #title {
@@ -30,17 +30,24 @@ body {
 }
 
 .input-box {
+  font-family: "JetBrains Mono", sans-serif;
   box-sizing: border-box;
-  padding: 5px;
-  font-size: 20px;
+  padding: 0 10px;
+  font-size: 25px;
   display: flex;
-  justify-content: end;
-  align-items: end;
-  background-color: rgb(0, 236, 253);
+  justify-content: flex-end;
+  align-items: center;
+  background-color: #222;
+  color: white;
   border: solid 1px;
   width: 230px;
-  height: 55px;
-  border-radius: 5px;
+  height: 65px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px #000;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .buttons-container {
@@ -52,11 +59,23 @@ body {
 }
 
 .calc-btn {
+  border: none;
+  font-family: "JetBrains Mono", sans-serif;
+  font-size: 1rem;
   width: 50px;
-  height: 30px;
-  background-color: #23252b;
+  height: 40px;
+  background-color: #151515;
   color: aliceblue;
-  border-radius: 8px;
+  border-radius: 15px;
+}
+
+.calc-btn:hover {
+  background-color: #333; /* Slightly lighter */
+  cursor: pointer;
+}
+
+.calc-btn:active {
+  transform: scale(0.95); /* A little "squish" when clicked */
 }
 
 #C {

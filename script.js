@@ -6,7 +6,12 @@ const subtract = (n1, n2) => n1 - n2;
 
 const multiply = (n1, n2) => n1 * n2;
 
-const divide = (n1, n2) => n1 / n2;
+const divide = (n1, n2) => {
+  if (n2 === 0) {
+    return "Error";
+  }
+  return n1 / n2;
+};
 
 const remainder = (n1, n2) => n1 % n2;
 
@@ -25,7 +30,7 @@ function operate(num1, opt, num2) {
   if (selFunc) {
     return selFunc(num1, num2);
   } else {
-    return "Invalid Operator";
+    return "Invalid";
   }
 }
 
@@ -37,6 +42,7 @@ const number2 = document.querySelector("#num2");
 
 const isFloat = (n) => n % 1 !== 0;
 const clear = document.querySelector(".clear");
+const backspace = document.querySelector("#bs");
 const equal = document.querySelector("#equal");
 
 let val1 = "";
@@ -45,8 +51,12 @@ let val2 = "";
 let isFinished = false;
 
 function updateDisplay() {
+  let displayOp = op;
+  if (op === "/") displayOp = "÷";
+  if (op === "*") displayOp = "x";
+
   number1.textContent = val1;
-  operator.textContent = op;
+  operator.textContent = displayOp;
   number2.textContent = val2;
 
   if (val1 == "" && op == "" && val2 == "") {
@@ -61,27 +71,49 @@ document.addEventListener("click", (e) => {
     if (e.target.classList.contains("number")) {
       const num = e.target.value;
 
+      // checking for allowed decimal values
+      if (num === ".") {
+        // selecting which val we are working with
+        const currentVal = op === "" ? val1 : val2;
+        //check if decimal is already present
+        if (currentVal.includes(".")) return;
+
+        // if "." is pressed and values are empty, then it begins with 0
+        if (currentVal == "") {
+          if (op === "") val1 = 0;
+          else val2 = 0;
+        }
+      }
+
       if (op === "") {
         if (isFinished) {
           val1 = num;
-          console.log(val1);
           updateDisplay();
           isFinished = false;
         } else {
           val1 += num;
-          console.log(val1);
           updateDisplay();
         }
       } else {
         val2 += num;
-        console.log(val2);
         updateDisplay();
       }
     }
 
     if (e.target.classList.contains("operator")) {
+      // if operator is pressed after one set of calculation
+      if (val1 !== "" && op !== "" && val2 !== "") {
+        let res = operate(Number(val1), op, Number(val2));
+        // fixing decimal number to 2 points
+        if (typeof res === "number" && isFloat(res)) {
+          res = res.toFixed(2);
+        }
+        val1 = res.toString();
+        val2 = "";
+        updateDisplay();
+      }
+
       op = e.target.value;
-      console.log(op);
       updateDisplay();
     }
   }
@@ -92,12 +124,28 @@ clear.addEventListener("click", () => {
   updateDisplay();
 });
 
+backspace.addEventListener("click", () => {
+  if (val2 !== "") {
+    val2 = val2.slice(0, -1);
+  } else if (op !== "") {
+    op = "";
+  } else {
+    val1 = val1.slice(0, -1);
+  }
+
+  updateDisplay();
+});
+
 equal.addEventListener("click", () => {
+  if (val2 === "") {
+    return;
+  }
+
   let res = operate(Number(val1), op, Number(val2));
-  if (isFloat(res)) {
+  // fixing decimal number to 2 points
+  if (typeof res === "number" && isFloat(res)) {
     res = res.toFixed(2);
   }
-  console.log(res);
   val1 = res.toString();
   val2 = "";
   op = "";
