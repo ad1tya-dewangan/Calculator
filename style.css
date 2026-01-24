@@ -27,18 +27,20 @@ body {
   background-color: black;
   color: orange;
   border-radius: 15px;
+  margin-top: 50px;
 }
 
-.wrapper {
+/* .wrapper {
   display: flex;
   gap: 55px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   margin-top: 80px;
-}
+} */
 
 .calc-container {
+  margin-top: 50px;
   box-sizing: border-box;
   background-color: black;
   display: flex;
@@ -124,7 +126,7 @@ body {
   justify-content: center;
   align-items: center;
   gap: 10px;
-  margin-top: 70px;
+  margin-top: 90px;
 }
 
 .github-logo {
