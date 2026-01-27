@@ -48,8 +48,9 @@ const equal = document.querySelector("#equal");
 let val1 = "";
 let op = "";
 let val2 = "";
-let isFinished = false;
+let isFinished = false; // variable to check if the current operation is finished or not
 
+//function to update the display on screen
 function updateDisplay() {
   let displayOp = op;
   if (op === "/") displayOp = "÷";
@@ -66,6 +67,7 @@ function updateDisplay() {
 
 updateDisplay();
 
+// button eventhandeler
 document.addEventListener("click", (e) => {
   if (e.target.classList.contains("calc-btn")) {
     if (e.target.classList.contains("number")) {

@@ -4,7 +4,7 @@
 
 ---
 
-A sleek, functional calculator built with **Vanilla JavaScript**, featuring a dark aesthetic and robust edge-case handling. This project focuses on the "Display vs. Data" logic, ensuring a smooth user experience similar to physical hardware.
+A sleek, functional calculator built with **Vanilla JavaScript**, featuring a dark aesthetic and robust edge-case handling. This project focuses on the "Display vs. Data" logic, ensuring a smooth user experience similar to physical calculator.
 
 ---
 
